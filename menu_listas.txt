@@ -1,0 +1,109 @@
+tienda = []
+contador = 1
+
+while True:
+    print("== Menu de ropa ==")
+    print("1. agregar prenda")
+    print("2. ver todas las ropas")
+    print("3. buscar prenda por id")
+    print("4. eliminar ropa")
+    print("5. salir")
+
+    try:
+        opcion = int(input("Ingrese una opción: "))
+    except ValueError:
+        print("Debe ingresar un número válido.")
+        continue
+
+    if opcion == 1:
+        while True:
+            nombre = input("Ingrese el nombre de la prenda: ")
+            if len(nombre.strip()) >= 3:
+                break
+            print("El nombre debe tener al menos 3 caracteres.")
+
+        while True:
+            talla = input("Ingrese la talla de la prenda: ").upper()
+            if talla in ("S", "M", "L"):
+                break
+            print("La talla debe ser S, M o L.")
+
+        while True:
+            try:
+                precio = float(input("Ingrese el precio de la prenda: "))
+                if precio > 0:
+                    break
+                print("El precio debe ser un número positivo.")
+            except ValueError:
+                print("El precio debe ser un número válido.")
+
+        nuevo_tienda = {
+            'id': contador,
+            'nombre': nombre,
+            'talla': talla,
+            'precio': precio
+        }
+        tienda.append(nuevo_tienda)
+        print(f"El producto {nombre} ha sido agregado a la tienda. El id del producto es {contador}")
+        contador += 1
+
+    elif opcion == 2:
+        if len(tienda) == 0:
+            print("No hay productos en la tienda.")
+        else:
+            for p in tienda:
+                print(f"ID: {p['id']} | Nombre: {p['nombre']} | Talla: {p['talla']} | Precio: ${p['precio']:.2f}")
+
+    elif opcion == 3:
+        if len(tienda) == 0:
+            print("No hay productos en la tienda.")
+        else:
+            try:
+                id_buscar = int(input("Ingrese id: "))
+                encontrado = False
+                for p in tienda:
+                 if p["id"] == id_buscar:
+                    print(f"ID: {p['id']} | Nombre: {p['nombre']} | Talla: {p['talla']} | Precio: ${p['precio']:.2f}")
+                    encontrado = True
+                    break
+                if not encontrado:
+                 print("Prenda no encontrada")
+            except ValueError:
+                print("ingresa un numero")
+    
+
+    elif opcion == 4:
+        if len(tienda) == 0:
+            print("No hay productos en la tienda.")
+            continue
+        try:
+            id_buscar = int(input("Ingrese id a eliminar: "))
+        except ValueError:
+            print("Debe ingresar un número válido.")
+            continue
+        encontrado = None
+        for p in tienda:
+            if p["id"] == id_buscar:
+                encontrado = p
+                break
+        if not encontrado:
+            print("Prenda no encontrada")
+        else:
+            confirmar = input(f"¿Estás seguro de eliminar {encontrado['nombre']}? (s/n): ").lower()
+            if confirmar == "s":
+                tienda.remove(encontrado)
+                print("Prenda eliminada")
+            else:
+                print("Eliminación cancelada")
+
+    elif opcion == 5:
+        print("Saliendo")
+        break
+
+    else:
+        print("Opción no válida")
+
+
+
+
+                 
