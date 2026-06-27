@@ -1,0 +1,63 @@
+
+
+def clasificar(nota):
+    if nota >= 5.0:   
+       return "aprobado"
+    
+    return "reprobado"
+    
+def mostrar_resumen(pilotos):
+    print("\nResumen de pilotos:")
+    for p in pilotos:
+        estado = clasificar(p["nota"])
+        print(f"{p['nombre']} - Nota: {p['nota']} - Estado: {estado}")
+
+    lista_nota = [p["nota"] for p in pilotos]
+    print(f"promedio de notas: {sum(nota) / len(nota):.1f}")
+
+    mejor = max(pilotos, key=lambda x: x["nota"])
+    print(f"mejor piloto: {mejor['nombre']} con nota: {mejor['nota']}")
+
+pilotos = []
+
+while True:
+        try:
+            cantidad = int(input("Ingrese cantidad de pilotos: "))
+            if cantidad > 0:
+                break
+    
+            else:
+                 print("el numero ingresado no es valido")
+        except ValueError:
+             print("Por favor, ingrese un número válido.")
+
+for i in range(1, cantidad + 1 ):
+     print(f"piloto {i}")
+
+     while True:
+              nombre = input("Ingrese el nombre del piloto: ")
+              if len(nombre) >= 4:
+                  break
+              else:
+                print("El nombre del piloto no es válido.")
+            
+     while True:
+              try:
+                nota = float(input("Ingrese la nota del piloto: "))
+                if 1.0 <= nota <= 7.0:
+                    break
+                else:
+                    print("Nota no válida. Ingrese un número entre 1 y 7.")
+              except ValueError:
+                print("Por favor, ingrese un número válido.")
+
+     piloto_nuevo = {"nombre": nombre, "nota": nota}    
+     pilotos.append(piloto_nuevo)
+     print(f"piloto registrdo : {nombre} con nota: {nota}")
+
+
+                    
+mostrar_resumen(pilotos)
+
+
+                    
